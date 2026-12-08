@@ -14,14 +14,10 @@ cask "uppaal" do
     end
   end
 
-  depends_on macos: :catalina
+  depends_on :macos
   depends_on formula: "openjdk"
 
   app "UPPAAL-#{version}.app"
-
-  postflight do
-    puts "Please register at veriaal.dk for a license key. See https://uppaal.org/downloads/ for details."
-  end
 
   zap trash: [
     "~/Library/Preferences/org.uppaal.uppaal.plist",
@@ -30,5 +26,9 @@ cask "uppaal" do
 
   caveats do
     requires_rosetta
+    <<~EOS
+      Please register at veriaal.dk for a license key.
+      See https://uppaal.org/downloads/ for details.
+    EOS
   end
 end
